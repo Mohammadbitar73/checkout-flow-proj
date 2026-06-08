@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Checkout</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="checkout-container">
+        <main class="checkout-main">
+            <div class="progress-bar">
+                <div class="step active" id="step-dot-1">1. Summary</div>
+                <div class="step" id="step-dot-2">2. Details</div>
+                <div class="step" id="step-dot-3">3. Shipping</div>
+                <div class="step" id="step-dot-4">4. Payment</div>
+                <div class="step" id="step-dot-5">5. Confirmation</div>
+            </div>
+
+            <form id="checkout-form" novalidate>
+                <section class="form-section active" id="section-1">
+                    <h2>Review Your Cart</h2>
+                    <div class="summary-item-box">
+            <p><strong>Premium Subscription Plan</strong></p>
+            <p style="color: var(--text-light); font-size: 0.9rem;">Access to all smart health frameworks and data tools.</p>
+            <div class="summary-row" style="margin-top: 1rem;">
+                <span>Subtotal:</span>
+                <span>$149.00</span>
+            </div>
+        </div>
+        <button type="button" class="btn next-btn" data-next="2">Proceed to Checkout</button>
+    </section>
+    <section class="form-section" id="section-2">
+        <h2>Personal Information</h2>
+                    <div class="form-group">
+                        <label for="full-name">Full Name</label>
+                        <input type="text" id="full-name" required placeholder="Joe andres">
+                        <span class="error-msg"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="Age">Age</label>
+                        <input type="Age" id="Age" placeholder="30">
+                        <span class="error-msg"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" required placeholder="joe@example.com">
+                        <span class="error-msg"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" required placeholder="+1 234 567 890">
+                        <span class="error-msg"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="company">Company Name </label>
+                        <input type="text" id="company" placeholder="Acme Inc.">
+                        <span class="error-msg"></span>
+                    </div>
+                    <div class="btn-group">
+                        <button type="button" class="btn prev-btn" data-prev="1">Back</button>
+                        <button type="button" class="btn next-btn" data-next="3">Continue to Shipping</button>
+                    </div>
+                </section>
+
+                <section class="form-section" id="section-3">
+                    <h2>Shipping Address</h2>
+                    <div class="form-group">
+                        <label for="address">Street Address</label>
+                        <input type="text" id="address" required placeholder="123 Main St">
+                        <span class="error-msg"></span>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="city">City</label>
+                            <input type="text" id="city" required placeholder="New York">
+                            <span class="error-msg"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="zip">ZIP / Postal Code</label>
+                            <input type="text" id="zip" required placeholder="10001">
+                            <span class="error-msg"></span>
+                        </div>
+                    </div>
+                    <div class="btn-group">
+                        <button type="button" class="btn prev-btn" data-prev="2">Back</button>
+                        <button type="button" class="btn next-btn" data-next="4">Continue to Payment</button>
+                    </div>
+                </section>
+
+                <section class="form-section" id="section-4">
+                    <h2>Payment Details</h2>
+                    <div class="form-group">
+                        <label for="card-name">Name on Card</label>
+                        <input type="text" id="card-name" required placeholder="John Doe">
+                        <span class="error-msg"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="card-number">Card Number</label>
+                        <input type="text" id="card-number" required placeholder="1234 5678 1234 5678" maxlength="19">
+                        <span class="error-msg"></span>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="card-expiry">Expiry Date</label>
+                            <input type="text" id="card-expiry" required placeholder="MM/YY" maxlength="5">
+                            <span class="error-msg"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="card-cvv">CVV</label>
+                            <input type="password" id="card-cvv" required placeholder="123" maxlength="4">
+                            <span class="error-msg"></span>
+                        </div>
+                    </div>
+                    <div class="btn-group">
+                       <button type="button" class="btn prev-btn" data-prev="3">Back</button>
+                      <button type="button" class="btn next-btn" data-next="5">Review Order</button>
+
+                    </div>
+                </section>
+            <section class="form-section" id="section-5">
+                <h2>Order Confirmation</h2>
+                <div class="review-data-box">
+            <p><strong>Deliver To:</strong> <span id="review-name"></span></p>
+            <p><strong>Email:</strong> <span id="review-email"></span></p>
+            <p><strong>Address:</strong> <span id="review-address"></span></p>
+                </div>
+                    
+                
+                <div class="btn-group">
+                    <button type="button" class="btn prev-btn" data-prev="4">Back</button>
+                    <button type="submit" class="btn submit-btn" id="submit-pay" 
+                        <span class="btn-text">Authorize Payment ($149.00)</span>
+                <span class="spinner hidden"></span>
+                    </button>
+                </div>
+                </section> 
+                </form>
+                </form>
+
+            <div id="status-screen" class="status-screen hidden"></div>
+        </main>
+        
+        </div>
+        
+
+<script src="script.js"></script>
+</body>
+</html>
